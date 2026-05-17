@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Pink Project Price List</title>
+
+  <!-- FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      /* Latar Belakang Hitam Elegan / Charcoal Gelap */
+      background: linear-gradient(-45deg, #0f0f11, #1a1a24, #121214, #1d1d29);
+      background-size:400% 400%;
+      animation:bgMove 15s ease infinite;
+      padding:60px 20px;
+      color:#e0e0e6;
+      overflow-x:hidden;
+      position:relative;
+    }
+
+    /* BACKGROUND DEKORASI (Bintang Emas Halus) */
+    body::before{
+      content:'';
+      position:fixed;
+      width:100%;
+      height:100%;
+      top:0;
+      left:0;
+      background-image:
+      radial-gradient(rgba(212, 175, 55, 0.15) 1.5px, transparent 1.5px),
+      radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px);
+      background-size:80px 80px;
+      background-position:0 0, 40px 40px;
+      animation:stars 30s linear infinite;
+      z-index:-1;
+    }
+
+    @keyframes stars{
+      from{
+        transform:translateY(0);
+      }
+      to{
+        transform:translateY(-80px);
+      }
+    }
+
+    @keyframes bgMove{
+      0%{
+        background-position:0% 50%;
+      }
+      50%{
+        background-position:100% 50%;
+      }
+      100%{
+        background-position:0% 50%;
+      }
+    }
+
+    .container{
+      max-width:1200px;
+      margin:auto;
+    }
+
+    /* HEADER */
+    .header{
+      text-align:center;
+      margin-bottom:70px;
+      animation:fadeDown 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    @keyframes fadeDown{
+      from{
+        opacity:0;
+        transform:translateY(-30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .header h1{
+      font-family:'Montserrat', sans-serif;
+      font-size:60px;
+      font-weight:800;
+      /* Gradien Emas Asli untuk Text */
+      background: linear-gradient(135deg, #f6d365 0%, #fda085 50%, #f6d365 100%);
+      background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing:6px;
+      margin-bottom:10px;
+      filter: drop-shadow(0px 4px 10px rgba(170, 119, 28, 0.3));
+    }
+
+    .header p{
+      font-size:14px;
+      font-weight: 500;
+      color:#a0a0ab;
+      letter-spacing:4px;
+      text-transform: uppercase;
+      opacity:0.85;
+      animation:fadeText 2s ease;
+    }
+
+    @keyframes fadeText{
+      from{
+        opacity:0;
+      }
+      to{
+        opacity:0.85;
+      }
+    }
+
+    /* TITLE SECTION (Kategori Acara) */
+    .section-title{
+      margin:80px 0 40px;
+      text-align:center;
+      animation:fadeUp 1s ease;
+    }
+
+    .section-title h2{
+      display:inline-block;
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter:blur(15px);
+      -webkit-backdrop-filter:blur(15px);
+      color:#fbf5b7;
+      padding:12px 45px;
+      border-radius:50px;
+      font-size:20px;
+      font-weight:700;
+      letter-spacing:3px;
+      border:1px solid rgba(180, 135, 40, 0.4);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    /* GRID */
+    .pricing-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+      gap:30px;
+    }
+
+    /* CARD DESIGN (Dark Luxury Glassmorphism) */
+    .card{
+      background: rgba(30, 30, 38, 0.6);
+      border-radius: 24px;
+      padding: 40px 30px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      position:relative;
+      overflow:hidden;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      animation:fadeUp 1s ease;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Kilauan cahaya emas saat kartu di-hover */
+    .card::before{
+      content:'';
+      position:absolute;
+      top:-100%;
+      left:-100%;
+      width:200%;
+      height:200%;
+      background:linear-gradient(
+      120deg,
+      transparent,
+      rgba(212, 175, 55, 0.15),
+      transparent
+      );
+      transform:rotate(25deg);
+      transition:0.8s;
+    }
+
+    .card:hover::before{
+      top:100%;
+      left:100%;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      background: rgba(35, 35, 45, 0.8);
+      border: 1px solid rgba(180, 135, 40, 0.5);
+      box-shadow:
+      0 20px 40px rgba(170, 119, 28, 0.15);
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .paket{
+      text-align:center;
+      margin-bottom:30px;
+    }
+
+    .paket h3{
+      font-family:'Montserrat', sans-serif;
+      font-size:24px;
+      font-weight:700;
+      color:#ffffff;
+      margin-bottom:20px;
+      letter-spacing: 1px;
+    }
+
+    /* TIMBUL HARGA EMAS */
+    .price{
+      display:inline-block;
+      background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+      color:#111116;
+      padding:10px 35px;
+      border-radius:50px;
+      font-size:28px;
+      font-weight:800;
+      letter-spacing: 0.5px;
+      box-shadow: 0 8px 25px rgba(170, 119, 28, 0.3);
+    }
+
+    /* LIST ITEMS */
+    .list{
+      list-style:none;
+      margin-top:20px;
+    }
+
+    .list li{
+      padding:14px 0;
+      border-bottom:1px solid rgba(255, 255, 255, 0.05);
+      font-size:15px;
+      font-weight: 400;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      line-height:1.4;
+      color:#cbcbda;
+      transition: 0.2s ease;
+    }
+
+    .list li:hover{
+      transform:translateX(5px);
+      color:#fcf6ba;
+    }
+
+    .list li:last-child{
+      border-bottom:none;
+    }
+
+    /* ICON CHECKLIST EMAS */
+    .check{
+      color:#bf953f;
+      font-size:14px;
+      font-weight:bold;
+      background: rgba(180, 135, 40, 0.15);
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50px;
+      flex-shrink: 0;
+      border: 1px solid rgba(180, 135, 40, 0.3);
+    }
+
+    /* NOTE CONTAINER */
+    .note{
+      margin-top:80px;
+      background: rgba(30, 30, 38, 0.4);
+      backdrop-filter:blur(20px);
+      -webkit-backdrop-filter:blur(20px);
+      padding:40px;
+      border-radius:24px;
+      border:1px solid rgba(180, 135, 40, 0.2);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .note h3{
+      color:#fbf5b7;
+      margin-bottom:20px;
+      font-size:24px;
+      font-family:'Montserrat', sans-serif;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .note p{
+      margin:14px 0;
+      font-size:15px;
+      line-height:1.6;
+      color:#a0a0ab;
+    }
+
+    /* AUDIO PLAYER */
+    audio{
+      position:fixed;
+      bottom:25px;
+      right:25px;
+      z-index:999;
+      border-radius:50px;
+      opacity:0.3;
+      filter: invert(1); /* Membuat audio player menyesuaikan tema gelap */
+      transition: opacity 0.3s;
+    }
+    
+    audio:hover{
+      opacity: 0.8;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media(max-width:768px){
+      body{
+        padding: 40px 15px;
+      }
+
+      .header{
+        margin-bottom: 40px;
+      }
+
+      .header h1{
+        font-size:38px;
+        letter-spacing: 3px;
+      }
+
+      .header p{
+        font-size: 12px;
+      }
+
+      .section-title{
+        margin: 50px 0 25px;
+      }
+
+      .section-title h2{
+        font-size:16px;
+        padding: 10px 30px;
+      }
+
+      .card{
+        padding: 35px 25px;
+      }
+
+      .paket h3{
+        font-size:20px;
+      }
+
+      .price{
+        font-size:22px;
+        padding: 8px 25px;
+      }
+      
+      .list li {
+        font-size: 14px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+      <h1>PINK PROJECT</h1>
+      <p>Price List Package Collections</p>
+    </div>
+
+    <!-- 1 HARI ACARA -->
+
+    <div class="section-title">
+      <h2>1 HARI ACARA</h2>
+    </div>
+
+    <div class="pricing-grid">
+
+      <div class="card">
+        <div class="paket">
+          <h3>PAKET 1</h3>
+          <div class="price">1.200k</div>
+        </div>
+
+        <ul class="list">
+          <li><span class="check">✓</span> 1 Hari Acara</li>
+          <li><span class="check">✓</span> Foto Tanpa Batas</li>
+          <li><span class="check">✓</span> 80 foto cetak</li>
+          <li><span class="check">✓</span> 2 Album Standar</li>
+          <li><span class="check">✓</span> Semua File di Google Drive</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="paket">
+          <h3>PAKET 2</h3>
+          <div class="price">1.800k</div>
+        </div>
+
+        <ul class="list">
+          <li><span class="check">✓</span> 1 Hari Acara</li>
+          <li><span class="check">✓</span> Foto Tanpa Batas</li>
+          <li><span class="check">✓</span> 80 foto cetak</li>
+          <li><span class="check">✓</span> 2 Album Standar</li>
+          <li><span class="check">✓</span> 1 Video Dokumentasi</li>
+          <li><span class="check">✓</span> fd 16gb (Semua File)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="paket">
+          <h3>PAKET 3</h3>
+          <div class="price">2.400k</div>
+        </div>
+
+        <ul class="list">
+          <li><span class="check">✓</span> 1 Hari Acara</li>
+          <li><span class="check">✓</span> Foto Tanpa Batas</li>
+          <li><span class="check">✓</span> 80 foto cetak</li>
+          <li><span class="check">✓</span> 2 Album Standar</li>
+          <li><span class="check">✓</span> 1 Video Dokumentasi</li>
+          <li><span class="check">✓</span> 1-3 Menit Video Cinematic</li>
+          <li><span class="check">✓</span> fd 16gb (Semua File)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="paket">
+          <h3>PAKET 4</h3>
+          <div class="price">3.000k</div>
+        </div>
+
+        <ul class="list">
+          <li><span class="check">✓</span> 1 Hari Acara</li>
+          <li><span class="check">✓</span> Foto Tanpa Batas</li>
+          <li><span class="check">✓</span> 100 foto cetak</li>
+          <li><span class="check">✓</span> 2 Album Standar</li>
+          <li><span class="check">✓</span> 1 Video Dokumentasi</li>
+          <li><span class="check">✓</span> 1-3 Menit Video Cinematic</li>
+          <li><span class="check">✓</span> Foto Scan Barcode</li>
+          <li><span class="check">✓</span> fd 16gb (Semua File)</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- 2 HARI ACARA -->
+
+    <div class="section-title">
+      <h2>2 HARI ACARA</h2>
+    </div>
+
+    <div class="pricing-grid">
+
+      <div class="card">
+        <div class="paket">
+          <h3>PAKET 1</h3>
+          <div class="price">1.800k</div>
+        </div>
+
+        <ul class="list">
+          <li><span class="check">✓</span> 2 Hari acara</li>
+          <li><span class="check">✓</span> Akad Hantaran-Resepsi</li>
+          <li><span class="check">✓</span> Foto Tanpa Batas</li>
+          <li><span class="check">✓</span> 120 foto cetak</li>
+          <li><span class="check">✓</span> 3 Album Standar</li>
+          <li><span class="check">✓</span> Semua File di Google drive</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="paket">
+          <h3>PAKET 2</h3>
+          <div class="price">2.800k</div>
+        </div>
+
+        <ul class="list">
+          <li><span class="check">✓</span> 2 Hari acara</li>
+          <li><span class="check">✓</span> Akad Hantaran-Resepsi</li>
+          <li><span class="check">✓</span> Foto Tanpa Batas</li>
+          <li><span class="check">✓</span> 120 foto cetak</li>
+          <li><span class="check">✓</span> 3 Album Standar</li>
+          <li><span class="check">✓</span> 2 Video Dokumentasi</li>
+          <li><span class="check">✓</span> fd 16gb (Semua File)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="paket">
+          <h3>PAKET 3</h3>
+          <div class="price">3.400k</div>
+        </div>
+
+        <ul class="list">
+          <li><span class="check">✓</span> 2 Hari acara</li>
+          <li><span class="check">✓</span> Foto Tanpa Batas</li>
+          <li><span class="check">✓</span> 120 foto cetak</li>
+          <li><span class="check">✓</span> 3 Album Standar</li>
+          <li><span class="check">✓</span> 2 Video Dokumentasi</li>
+          <li><span class="check">✓</span> 1-3 Menit Cinematic Akad</li>
+          <li><span class="check">✓</span> fd 16gb (Semua File)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="paket">
+          <h3>PAKET 4</h3>
+          <div class="price">4.000k</div>
+        </div>
+
+        <ul class="list">
+          <li><span class="check">✓</span> 2 Hari acara</li>
+          <li><span class="check">✓</span> Foto Tanpa Batas</li>
+          <li><span class="check">✓</span> 150 foto cetak</li>
+          <li><span class="check">✓</span> 3 Album Standar</li>
+          <li><span class="check">✓</span> 2 Video Dokumentasi</li>
+          <li><span class="check">✓</span> 1-3 Menit Cinematic Akad-Resepsi</li>
+          <li><span class="check">✓</span> Foto Scan Barcode</li>
+          <li><span class="check">✓</span> fd 16gb (Semua File)</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- NOTE -->
+
+    <div class="note">
+      <h3>Note</h3>
+
+      <p>• Harga Hanya Berlaku Untuk Wilayah Amuntai</p>
+      <p>• Untuk Booking Tanggal Wajib Dp Minimal 300k</p>
+      <p>• Cancel = No Refund</p>
+    </div>
+
+  </div>
+
+</body>
+</html>
